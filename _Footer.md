@@ -1,1 +1,0 @@
-[homepage](https://pblischak.github.io)
