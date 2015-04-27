@@ -72,7 +72,7 @@ itr<-100000
 thn<-500
 ofile<-"polyfreqs_100k-mcmc.out"
 
-#polyfreqs(t_reads,r_reads,ploidy=4,iter=itr,thin=thn,outfile=ofile)
+polyfreqs(t_reads,r_reads,ploidy=4,iter=itr,thin=thn,outfile=ofile)
 ```
 
 ### 3. MCMC diagnostics using the coda package
