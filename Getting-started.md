@@ -93,4 +93,4 @@ colnames(p_post[,effectiveSize(p_post) < 200])
 plot(p_post[,4])
 ```
 
-[prev](https://github.com/pblischak/polyfreqs/wiki) | [next](https://github.com/pblischak/polyfreqs/wiki)
+[prev](https://github.com/pblischak/polyfreqs/wiki) | [next](https://github.com/pblischak/polyfreqs/wiki/Checking-model-adequacy)
