@@ -2,7 +2,7 @@
 
 ### 1. Data simulation
 
-We will start by analyzing a dataset of simulated read counts for 30 individuals at 100 loci. We will simulate the total number of reads as a Poisson random variable with mean $\lambda=15$ reads per locus per individual.
+We will start by analyzing a dataset of simulated read counts for 30 individuals at 100 loci. We will simulate the total number of reads as a Poisson random variable with mean lambda=15 reads per locus per individual.
 
 ```r
 # Simulation setup. Feel free to mess around with these values.
@@ -55,7 +55,7 @@ r_reads[1:5,1:10]
 
 ### 2. Running polyfreqs
 
-With our two data matrices in hand, `t_reads` and `r_reads`, we are ready to run **polyfreqs**. We'll first use the default settings and then we will rerun things by specifying different values for some of the parameters. First we'll attach the library: `r library(polyfreqs)`.
+With our two data matrices in hand, `t_reads` and `r_reads`, we are ready to run **polyfreqs**. We'll first use the default settings and then we will rerun things by specifying different values for some of the parameters. First we'll attach the library: `library(polyfreqs)`.
 
 ```r
 # Default run. At a minimum the function uses the total reads matrix, 
