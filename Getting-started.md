@@ -1,5 +1,3 @@
-# Getting started
-
 ### 1. Data simulation
 
 We will start by analyzing a dataset of simulated read counts for 30 individuals at 100 loci. We will simulate the total number of reads as a Poisson random variable with mean lambda=15 reads per locus per individual.
