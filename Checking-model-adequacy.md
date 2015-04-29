@@ -3,3 +3,4 @@ Assessing model adequacy is an important part of any analysis and is easy to do 
 ```r
 p_table <- read.table("polyfreqs_100k-mcmc.out", header=T, row.names=1)
 ```
+[prev](https://github.com/pblischak/polyfreqs/wiki/Getting-started) | [next](https://github.com/pblischak/polyfreqs/wiki)
