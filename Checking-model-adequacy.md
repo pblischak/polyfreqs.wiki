@@ -9,4 +9,6 @@ polyfreqs_pps(as.matrix(p_table), t_reads, r_reads)
 
 Polyploids are notoriously difficult to work with because they have some crazy stuff going on genetically in terms of how their chromosomes are inherited. The model in **polyfreqs** assumes that all loci undergo polysomic inheritance, meaning that all alleles at a each locus are freely exchangeable among individuals in a population and thus are equally likely to be passed on to the next generation. Another way to think about this is that the model basically assumes that genotypes are drawn from a single allele pool per locus. If this isn't the case, then it would nice to know that. Doing posterior predictive simulation based on the output from a **polyfreqs** analysis is a formal way of testing the adequacy of a model of polysomic inheritance on a per locus basis. 
 
+> **NB**: this posterior predictive method for model checking hasn't been published.
+
 [prev](https://github.com/pblischak/polyfreqs/wiki/Getting-started) | [next](https://github.com/pblischak/polyfreqs/wiki)
