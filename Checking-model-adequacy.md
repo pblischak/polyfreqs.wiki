@@ -12,4 +12,4 @@ Polyploids are notoriously difficult to work with because they have some crazy s
 
 > **NB**: this posterior predictive method for model checking hasn't been published.
 
-[prev](https://github.com/pblischak/polyfreqs/wiki/Getting-started) | [next](https://github.com/pblischak/polyfreqs/wiki)
+[prev](https://github.com/pblischak/polyfreqs/wiki/Getting-started) | [home](https://github.com/pblischak/polyfreqs/wiki)
