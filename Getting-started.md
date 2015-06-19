@@ -1,55 +1,27 @@
 ### 1. Data simulation
 
-We will start by analyzing a dataset of simulated read counts for 30 individuals at 100 loci. We will simulate the total number of reads as a Poisson random variable with mean lambda=15 reads per locus per individual.
+We will start by analyzing a data set of simulated read counts for 30 tetraploid individuals at 100 loci. We simulate the total number of reads as a Poisson random variable with mean lambda = 15 reads per locus per individual. The genotypes are drawn from a Binomial distribution based on the allele frequency for each locus. The number of reference reads is simulated from a Binomial distribution as well, but includes sequencing errors.
 
 ```r
 # Simulation setup. Feel free to mess around with these values.
-n_ind<-30
-n_loci<-100
-lambda<-15
+n_ind <- 30
+n_loci <- 100
+lambda <- 15
+error <- 0.01
+allele_freqs <- runif(n_loci, 0.1, 0.9)
+ploidy <- 4
 
-# Simulate the total read counts from a Poisson distribution
-t_reads<-matrix(rpois(n_ind*n_loci,lambda),n_ind,n_loci)
-
-# Add row names and column names
-rownames(t_reads)<-paste("ind",1:n_ind,sep="")
-colnames(t_reads)<-paste("loc",1:n_loci,sep="")
-
-# Check out the some of the matrix
-t_reads[1:5,1:20]
+dat <- sim_reads(allele_freqs, n_ind, lambda, ploidy, error)
 ```
-
-Next we'll simulate the number of reads containing the reference allele by first simulating genotypes from a population allele frequency for each locus. Let's consider a set of 5 possible allele frequencies: 0.025, 0.1, 0.25, 0.4 and 0.5. We'll randomly select the allele frequency for each locus from this pool and then use them to simulate genotypes.
+The `sim_reads` function returns the genotype, total reads and reference reads matrices. We can check out their names and look at what the matrices contain before we move forward and run them through **polyfreqs**.
 
 ```r
-# Sample allele frequencies for 100 loci from the 5 possible frequencies.
-p_freqs<-sample(c(0.025,0.1,0.25,0.4,0.5),100,replace=T)
-p_freqs[1:20]
-ploidy<-4
-error<-0.01
-
-# Simulate genotypes from a binomial distribution
-genos<-apply(as.matrix(p_freqs),1, function(x) rbinom(n_ind,ploidy,x))
-
-# Check out a bit of the genotype matrix
-genos[1:5,1:20]
-
-r_reads<-matrix(NA,n_ind,n_loci)
-
-for(j in 1:n_loci){
-  for(i in 1:n_ind){
-    if(genos[i,j]==0){
-      r_reads[i,j]<-rbinom(1,t_reads[i,j],error)
-    } else if(genos[i,j]==ploidy){
-      r_reads[i,j]<-rbinom(1,t_reads[i,j],1-error)
-    } else {
-      r_reads[i,j]<-rbinom(1,t_reads[i,j],genos[i,j]/ploidy)
-    }
-  }
-}
-
-r_reads[1:5,1:10]
+names(dat)
+head(dat$genos)
+head(dat$tot_read_mat)
+head(dat$ref_read_mat)
 ```
+
 
 ### 2. Running polyfreqs
 
@@ -60,7 +32,7 @@ With our two data matrices in hand, `t_reads` and `r_reads`, we are ready to run
 # the reference reads matrix and the ploidy level. This should only take a couple
 # of minutes.
 
-polyfreqs(t_reads,r_reads,ploidy=4)
+polyfreqs(dat$tot_read_mat, dat$ref_read_mat, ploidy=4)
 ```
 
 Next we'll run the analysis (MCMC) a little but longer.
@@ -70,7 +42,7 @@ itr<-100000
 thn<-500
 ofile<-"polyfreqs_100k-mcmc.out"
 
-polyfreqs(t_reads,r_reads,ploidy=4,iter=itr,thin=thn,outfile=ofile)
+polyfreqs(dat$tot_read_mat,dat$ref_read_mat,ploidy=4,iter=itr,thin=thn,outfile=ofile)
 ```
 
 ### 3. MCMC diagnostics using the coda package
