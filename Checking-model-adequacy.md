@@ -3,8 +3,10 @@ Assessing model adequacy is an important part of any analysis and is easy to do 
 ```r
 p_table <- read.table("polyfreqs_100k-mcmc.out", header=T, row.names=1)
 
-polyfreqs_pps(as.matrix(p_table), t_reads, r_reads, ploidy)
+polyfreqs_pps(as.matrix(p_table), t_reads, r_reads, ploidy, error)
 ```
+
+***
 
 #### *A biological side note*
 
