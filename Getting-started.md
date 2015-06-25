@@ -67,7 +67,7 @@ By default **coda** will produce a traceplot and a density plot for any individu
 plot(p_post[,4])
 ```
 
-All traceplots can be examined successively as well using the `traceplots` command. The following code will allow you to flip through the traceplots for all 100 allele frequency parameters by pressing Enter.
+All traceplots can be examined successively as well using the `traceplots` command. The following code will allow you to flip through the traceplots for all 100 allele frequency parameters by pressing **Enter**.
 
 ```r
 par(ask=T)
