@@ -1,9 +1,14 @@
-Assessing model adequacy is an important part of any analysis and is easy to do for a **polyfreqs** run. The probability distributions used are the beta and the binomial, so generating new samples is straightforward in R. We'll start by reading in the MCMC output as a table. Next, we run the `polyfreqs_pps()` function using our total reads (`t_reads`) and reference reads (`r_reads`) data from the original **polyfreqs** run.
+Assessing model adequacy is an important part of any analysis and is easy to do for a **polyfreqs** run. The probability distributions used are the Beta and the Binomial, so generating new samples is straightforward. If you don't already have the output from the **polyfreqs** run read in from the previous step, make sure that you start by reading it in as a table. Next, we'll run the `polyfreqs_pps()` function using our total reads (`dat$tot_read_mat`) and reference reads (`dat$ref_read_mat`) data.
 
 ```r
-p_table <- read.table("polyfreqs_100k-mcmc.out", header=T, row.names=1)
+# Read in the table using the code below if you haven't already done so.
+# p_table <- read.table("polyfreqs_100k-mcmc.out", header=T, row.names=1)
 
-polyfreqs_pps(as.matrix(p_table), t_reads, r_reads, ploidy, error)
+pps <- polyfreqs_pps(as.matrix(p_table[251:1000,]), dat$tot_read_mat, dat$ref_read_mat, ploidy, error)
+names(pps)
+
+plot(density(pps$ratio_diff[,1]), main="PP ratio distribution")
+abline(v=0)
 ```
 
 #### *A biological side note*
