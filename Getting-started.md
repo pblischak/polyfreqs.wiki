@@ -35,11 +35,11 @@ With our two data matrices in hand, `t_reads` and `r_reads`, we are ready to run
 polyfreqs(dat$tot_read_mat, dat$ref_read_mat, ploidy=4)
 ```
 
-Next we'll run the analysis (MCMC) a little but longer.
+Next we'll run the MCMC analysis a little but longer. Let's do 100,000 generations.
 
 ```r
 itr<-100000
-thn<-500
+thn<-100
 ofile<-"polyfreqs_100k-mcmc.out"
 
 polyfreqs(dat$tot_read_mat,dat$ref_read_mat,ploidy=4,iter=itr,thin=thn,outfile=ofile)
@@ -47,7 +47,7 @@ polyfreqs(dat$tot_read_mat,dat$ref_read_mat,ploidy=4,iter=itr,thin=thn,outfile=o
 
 ### 3. MCMC diagnostics using the coda package
 
-If you don't have the **coda** package installed then you can install it using `install.packages("coda")`.
+If you don't have the **coda** package installed then you can install it using `install.packages("coda")`. The code below will read in the output from **polyfreqs**, convert it to the correct object class for using **coda** (class `mcmc`), check that the effective sample sizes (ESS) are greater than 200 (or any other cut-off that you want---just substitute another number) and then prints the names of any loci that have ESS values less than 200.
 
 ```r
 library(coda)
@@ -59,8 +59,23 @@ sum(effectiveSize(p_post) < 200)
 
 # If any are less than 200, we can see which ones they are
 colnames(p_post[,effectiveSize(p_post) < 200])
+```
 
+By default **coda** will produce a traceplot and a density plot for any individual allele frequency parameter (which is just a column in the `p_post` object) using the regular `plot` command.
+
+```r
 plot(p_post[,4])
 ```
+
+All traceplots can be examined successively as well using the `traceplots` command. The following code will allow you to flip through the traceplots for all 100 allele frequency parameters by pressing Enter.
+
+```r
+par(ask=T)
+traceplots(p_post)
+
+# Remember to reset the `ask` plotting parameter to FALSE.
+par(ask=F)
+```
+
 
 [prev](https://github.com/pblischak/polyfreqs/wiki) | [next](https://github.com/pblischak/polyfreqs/wiki/Checking-model-adequacy)
