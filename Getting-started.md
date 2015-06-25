@@ -52,7 +52,7 @@ If you don't have the **coda** package installed then you can install it using `
 ```r
 library(coda)
 p_table<-read.table("polyfreqs_100k-mcmc.out",header=T,row.names=1)
-p_post<-mcmc(p_table[251:1000,],start=thn,end=itr,thin=thn)
+p_post<-mcmc(p_table[251:1000,])
 
 # check that effective sample sizes are greater than 200
 sum(effectiveSize(p_post) < 200)
