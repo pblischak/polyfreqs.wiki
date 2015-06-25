@@ -109,4 +109,4 @@ Polyploids are notoriously difficult to work with because they have some crazy s
 - Buerkle CA and Gompert Z. Population genomics based on low coverage sequencing: how low should we go? *Molecular Ecology*, **22**, 3028--3035.
 
 
-[prev](https://github.com/pblischak/polyfreqs/wiki) | [next](https://github.com/pblischak/polyfreqs/wiki/Checking-model-adequacy)
+[prev](https://github.com/pblischak/polyfreqs/wiki) | [repo](https://github.com/pblischak/polyfreqs)
