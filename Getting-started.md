@@ -17,15 +17,15 @@ The `sim_reads` function returns the genotype, total reads and reference reads m
 
 ```r
 names(dat)
-head(dat$genos)
-head(dat$tot_read_mat)
-head(dat$ref_read_mat)
+dat$genos[1:2,1:5]
+dat$tot_read_mat[1:2,1:5]
+dat$ref_read_mat[1:2,1:5]
 ```
 
 
 ### 2. Running polyfreqs
 
-With our two data matrices in hand, `t_reads` and `r_reads`, we are ready to run **polyfreqs**. We'll first use the default settings and then we will rerun things by specifying different values for some of the parameters. First we'll attach the library: `library(polyfreqs)`.
+With our two data matrices in hand, `dat$tot_read_mat` and `dat$ref_read_mat`, we are ready to run **polyfreqs**. We'll first use the default settings and then we will rerun things by specifying different values for some of the parameters.
 
 ```r
 # Default run. At a minimum the function uses the total reads matrix, 
@@ -52,7 +52,7 @@ If you don't have the **coda** package installed then you can install it using `
 ```r
 library(coda)
 p_table<-read.table("polyfreqs_100k-mcmc.out",header=T,row.names=1)
-p_post<-mcmc(p_table,start=thn,end=itr,thin=thn)
+p_post<-mcmc(p_table[251:1000,],start=thn,end=itr,thin=thn)
 
 # check that effective sample sizes are greater than 200
 sum(effectiveSize(p_post) < 200)
