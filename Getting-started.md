@@ -111,12 +111,4 @@ polyfreqs(dat$tot_read_mat[,1:5000], dat$ref_read_mat[,1:5000],col_header="run1"
 polyfreqs(dat$tot_read_mat[,5001:10000], dat$ref_read_mat[,5001:10000],col_header="run2")
 ```
 
-
-**_References_**
-
-- Blischak PD, Kubatko LS, Wolfe AD. Accounting for genotype uncertainty in the estimation of allele frequencies in autopolyploids. *In review*.
-
-- Buerkle CA and Gompert Z. Population genomics based on low coverage sequencing: how low should we go? *Molecular Ecology*, **22**, 3028--3035.
-
-
 [prev](https://github.com/pblischak/polyfreqs/wiki) | [repo](https://github.com/pblischak/polyfreqs)
