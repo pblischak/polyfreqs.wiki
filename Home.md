@@ -1,4 +1,4 @@
-**polyfreqs** is an R package for the estimation of biallelic SNP frequencies in populations of autopolyploids. It uses a hierarchical Bayesian model to integrate over genotype uncertainty. The package implements a Gibbs sampler to draw from the joint posterior distribution of allele frequencies and genotypes.
+**polyfreqs** is an R package for the estimation of biallelic SNP frequencies in populations of autopolyploids. It uses a hierarchical Bayesian model to integrate over genotype uncertainty using high throughput sequencing read counts as data (similar to the diploid model of Buerkle and Gompert [2013]). The package implements a Gibbs sampler to draw from the joint posterior distribution of allele frequencies and genotypes. The model is described in our paper which is currently in review but can be found as a preprint on bioRxiv: [Blischak *et al*.](http://www.biorxiv.org/).
 
 ## Dependencies
 
@@ -20,5 +20,11 @@ Installing **polyfreqs** can be done using the [**devtools**](http://cran.r-proj
 ```r
 devtools::install_github("pblischak/polyfreqs")
 ```
+
+**_References_**
+
+- Blischak PD, Kubatko LS, Wolfe AD. 2015. Accounting for genotype uncertainty in the estimation of allele frequencies in autopolyploids. *In review*.
+
+- Buerkle CA and Gompert Z. 2013. Population genomics based on low coverage sequencing: how low should we go? *Molecular Ecology*, **22**, 3028--3035.
 
 [next](https://github.com/pblischak/polyfreqs/wiki/Getting-started)
