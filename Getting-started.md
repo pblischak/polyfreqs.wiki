@@ -1,4 +1,29 @@
-### 1. Data simulation
+### 1. Formatting data
+
+**polyfreqs** takes as input matrices of total and reference read counts and expects that these matrices will have (at a minimum) row names. An optional row of locus names can also be put as the first row. Reading in data from a text file that is in this format is straightforward in R with the `read.table()` function. An example of what the data should look like is below:
+
+```
+loc1  loc2  loc3  loc4  loc5  ... locL
+ind1  23  33  19  22  21  ... 30
+ind2  22  19  18  31  29  ... 34
+.
+.
+.
+indN  21  17  24  30  28  ... 32
+```
+
+Data formatted in this way can then be read in as follows:
+
+```
+total_table <- read.table("total_read.txt", row.names=1, header=T)
+ref_table <- read.table("ref_read.txt", row.names=1, header=T)
+```
+
+If you don't have a row of locus names on the first line, you can simply remove the `header=T` argument from the `read.table()` function.
+
+> **NB**: data run through the `polyfreqs()` function need to be of class "matrix" so make sure you convert the table objects (`total_table` and `ref_table`) using the `as.matrix()` command before running them through **polyfreqs**.
+
+### 2. Data simulation
 
 We will start by analyzing a data set of simulated read counts for 30 tetraploid individuals at 100 loci. We simulate the total number of reads as a Poisson random variable with mean lambda = 15 reads per locus per individual. The genotypes are drawn from a Binomial distribution based on the allele frequency for each locus. The number of reference reads is simulated from a Binomial distribution as well, but includes sequencing errors.
 
@@ -23,7 +48,7 @@ dat$ref_read_mat[1:2,1:5]
 ```
 
 
-### 2. Running polyfreqs
+### 3. Running polyfreqs
 
 With our two data matrices in hand, `dat$tot_read_mat` and `dat$ref_read_mat`, we are ready to run **polyfreqs**. We'll first use the default settings and then we will rerun things by specifying different values for some of the parameters.
 
@@ -45,7 +70,7 @@ ofile<-"polyfreqs_100k-mcmc.out"
 polyfreqs(dat$tot_read_mat,dat$ref_read_mat,ploidy=4,iter=itr,thin=thn,outfile=ofile)
 ```
 
-### 3. MCMC diagnostics using the coda package
+### 4. MCMC diagnostics using the coda package
 
 If you don't have the **coda** package installed then you can install it using `install.packages("coda")`. The code below will read in the output from **polyfreqs**, convert it to the correct object class for using **coda** (class `mcmc`), check that the effective sample sizes (ESS) are greater than 200 (or any other cut-off that you want---just substitute another number) and then prints the names of any loci that have ESS values less than 200. We'll use a burn-in of 25%, so that means we'll only use sample 251 through 1000.
 
@@ -76,7 +101,7 @@ traceplot(p_post)
 # Remember to reset the `ask` plotting parameter to FALSE.
 par(ask=F)
 ```
-### 4. Checking model adequacy
+### 5. Checking model adequacy
 
 Assessing model adequacy is an important part of any analysis and is easy to do for a **polyfreqs** run. The probability distributions used are the Beta and the Binomial, so generating new samples is straightforward. If you don't already have the output from the **polyfreqs** run read in from the previous step, make sure that you start by reading it in as a table. Next, we'll run the `polyfreqs_pps()` function using our total reads (`dat$tot_read_mat`) and reference reads (`dat$ref_read_mat`) data. We'll also use a burn-in of 25% again.
 
@@ -96,7 +121,7 @@ __*A biological side note*__
 
 Polyploids are notoriously difficult to work with because of how their chromosomes are inherited. The model in **polyfreqs** assumes that all loci undergo polysomic inheritance, meaning that all alleles at a each locus are freely exchangeable among individuals in a population and thus are equally likely to be passed on to the next generation. Another way to think about this is that the model basically assumes that genotypes are drawn from a single allele pool per locus. If this isn't the case, then it would nice to know that. Doing posterior predictive simulations based on the output from a **polyfreqs** analysis is a nice way of testing the adequacy of a model of polysomic inheritance on a per locus basis.
 
-### 5. Parallelization
+### 6. Parallelization
 
 
 The model for allele frequencies that is implemented in **polyfreqs** makes the assumption that loci are independent. Because of this, we can split up the data matrices (total and reference read counts) by columns any way that we want and can run them in parallel on separate nodes of a computing cluster. To facilitate this process, the `polyfreqs` function provides a function for adding a run specific column tag when printing the MCMC samples: `col_header`. For example, if you had 100,000 loci that needed to be analyzed and also had access to a computing cluster where you could submit jobs to 100 nodes, then it would be to your advantage to run 100 analyzes of 1,000 loci at one time instead of running all 100,000 loci in a single analysis.
@@ -110,5 +135,15 @@ The way that the `polyfreqs` function does this is by allowing you to specify a 
 polyfreqs(dat$tot_read_mat[,1:5000], dat$ref_read_mat[,1:5000],col_header="run1")
 polyfreqs(dat$tot_read_mat[,5001:10000], dat$ref_read_mat[,5001:10000],col_header="run2")
 ```
+
+--------
+
+**_References_**
+
+- Blischak PD, Kubatko LS, Wolfe AD. 2015. Accounting for genotype uncertainty in the estimation of allele frequencies in autopolyploids. *In revision*. bioRxiv, **doi**: http://dx.doi.org/10.1101/021907.
+
+- Buerkle CA and Gompert Z. 2013. Population genomics based on low coverage sequencing: how low should we go? *Molecular Ecology*, **22**, 3028--3035.
+
+- Hardy, OJ. 2015. Population genetics of autopolyploids under a mixed mating model and the estimation of selfing rate. *Molecular Ecology Resources*, doi: 10.1111/1755-0998.12431.
 
 [prev](https://github.com/pblischak/polyfreqs/wiki) | [repo](https://github.com/pblischak/polyfreqs)
