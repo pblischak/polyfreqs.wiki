@@ -57,7 +57,7 @@ With our two data matrices in hand, `dat$tot_read_mat` and `dat$ref_read_mat`, w
 # the reference reads matrix and the ploidy level. This should only take a couple
 # of minutes.
 
-polyfreqs(dat$tot_read_mat, dat$ref_read_mat, ploidy=4)
+out1 <- polyfreqs(dat$tot_read_mat, dat$ref_read_mat, ploidy=4)
 ```
 
 Next we'll run the MCMC analysis a little but longer. Let's do 100,000 generations.
@@ -67,7 +67,10 @@ itr<-100000
 thn<-100
 ofile<-"polyfreqs_100k-mcmc.out"
 
-polyfreqs(dat$tot_read_mat,dat$ref_read_mat,ploidy=4,iter=itr,thin=thn,outfile=ofile)
+out2 <- polyfreqs(dat$tot_read_mat, 
+                  dat$ref_read_mat,
+                  ploidy=4,
+                  iter=itr,thin=thn,outfile=ofile)
 ```
 
 ### 4. MCMC diagnostics using the coda package
@@ -101,7 +104,36 @@ traceplot(p_post)
 # Remember to reset the `ask` plotting parameter to FALSE.
 par(ask=F)
 ```
-### 5. Checking model adequacy
+### 5. Heterozygosity
+
+We measure heterozygosity on a per locus basis using the unbiased estimators from Hardy (2015). They are returned automatically by the `polyfreqs()` function as `het_obs` and `het_exp`. To get a multi-locus estimate, the mean can be taked across loci and then the posterior distributions of expected and observed heterozygosity can be compared.
+
+```r
+# Take the mean across loci using the apply function.
+# Take 25% burn-in as well
+multi_het_obs <- apply(out2$het_obs[251:1000,],1,mean)
+multi_het_exp <- apply(out2$het_exp[251:1000,],1,mean)
+
+# Check for convergence of the multi-locus estimate
+effectiveSize(multi_het_obs)
+effectiveSize(multi_het_exp)
+
+# Plot histograms to visually compare the estimates
+hist(multi_het_exp, col="blue", main="Heterozygosity", xlab="", ylim=c(0,200))
+hist(multi_het_obs, col="red", add=T)
+legend(x="topright", 
+       c("expected","observed"), 
+       col=c("blue","red"), 
+       fill=c("blue","red"), bty="n")
+
+# Gets means and 95% highest posterior density (HPD) intervals
+list("mean_exp" = mean(multi_het_exp), 
+     "95HPD_exp" = quantile(multi_het_exp, c(0.025, 0.975)), 
+     "mean_obs" = mean(multi_het_obs), 
+     "95HPD_obs" = quantile(multi_het_obs, c(0.025, 0.975)))
+```
+
+### 6. Checking model adequacy
 
 Assessing model adequacy is an important part of any analysis and is easy to do for a **polyfreqs** run. The probability distributions used are the Beta and the Binomial, so generating new samples is straightforward. If you don't already have the output from the **polyfreqs** run read in from the previous step, make sure that you start by reading it in as a table. Next, we'll run the `polyfreqs_pps()` function using our total reads (`dat$tot_read_mat`) and reference reads (`dat$ref_read_mat`) data. We'll also use a burn-in of 25% again.
 
@@ -121,8 +153,7 @@ __*A biological side note*__
 
 Polyploids are notoriously difficult to work with because of how their chromosomes are inherited. The model in **polyfreqs** assumes that all loci undergo polysomic inheritance, meaning that all alleles at a each locus are freely exchangeable among individuals in a population and thus are equally likely to be passed on to the next generation. Another way to think about this is that the model basically assumes that genotypes are drawn from a single allele pool per locus. If this isn't the case, then it would nice to know that. Doing posterior predictive simulations based on the output from a **polyfreqs** analysis is a nice way of testing the adequacy of a model of polysomic inheritance on a per locus basis.
 
-### 6. Parallelization
-
+### 7. Parallelization
 
 The model for allele frequencies that is implemented in **polyfreqs** makes the assumption that loci are independent. Because of this, we can split up the data matrices (total and reference read counts) by columns any way that we want and can run them in parallel on separate nodes of a computing cluster. To facilitate this process, the `polyfreqs` function provides a function for adding a run specific column tag when printing the MCMC samples: `col_header`. For example, if you had 100,000 loci that needed to be analyzed and also had access to a computing cluster where you could submit jobs to 100 nodes, then it would be to your advantage to run 100 analyzes of 1,000 loci at one time instead of running all 100,000 loci in a single analysis.
 
